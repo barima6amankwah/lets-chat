@@ -10,13 +10,13 @@ import { db } from "@/lib/db";
 import { MediaRoom } from "@/components/media-room";
 
 type MemberIdPageProps = {
-   params: {
+   params: Promise<{
       memberId: string;
       serverId: string;
-   };
-   searchParams: {
+   }>;
+   searchParams: Promise<{
       video?: boolean;
-   };
+   }>;
 };
 
 const MemberIdPage = async ({ params, searchParams }: MemberIdPageProps) => {
